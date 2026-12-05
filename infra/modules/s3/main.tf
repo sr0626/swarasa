@@ -44,6 +44,23 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "media" {
   }
 }
 
+# Browser uploads: the frontend posts photos straight to this bucket with a
+# presigned POST (docs/API_CONTRACTS.md "Photos"), so the browser needs a CORS
+# rule for the app's origins. POST only; reads still go through CloudFront.
+# Found 2026-12-05: with no rule, every owner/manager/admin photo upload failed
+# with "Uploading the image failed" (S3: "CORS is not enabled for this bucket").
+resource "aws_s3_bucket_cors_configuration" "media" {
+  bucket = aws_s3_bucket.media.id
+
+  cors_rule {
+    allowed_methods = ["POST"]
+    allowed_origins = var.cors_allowed_origins
+    allowed_headers = ["*"]
+    expose_headers  = ["ETag"]
+    max_age_seconds = 3000
+  }
+}
+
 # Lifecycle rules: clean up incomplete multipart uploads after 7 days, and
 # (added 2026-09-16, S3 image resize pipeline — docs/DECISIONS.md "S3
 # image resize pipeline") expire anything still sitting under raw/ after 2

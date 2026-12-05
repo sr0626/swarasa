@@ -19,3 +19,8 @@ variable "aws_region" {
   description = "AWS region"
   type        = string
 }
+
+variable "cors_allowed_origins" {
+  description = "Browser origins allowed to POST photo uploads to the media bucket (the app's origins, e.g. the Amplify URL)"
+  type        = list(string)
+}
