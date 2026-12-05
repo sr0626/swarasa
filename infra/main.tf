@@ -255,6 +255,7 @@ module "lambda" {
 
   db_secret_name       = module.aurora.db_secret_name
   media_bucket_name    = module.s3.media_bucket_name
+  media_cdn_domain     = module.s3.cloudfront_domain
   cognito_user_pool_id = module.cognito.user_pool_id
   allowed_origins      = var.allowed_origins
 }

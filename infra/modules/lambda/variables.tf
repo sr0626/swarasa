@@ -100,3 +100,8 @@ variable "allowed_origins" {
   type        = list(string)
   default     = ["http://localhost:3000"]
 }
+
+variable "media_cdn_domain" {
+  description = "CloudFront domain that serves media (no scheme); the API builds photo URLs from it"
+  type        = string
+}
