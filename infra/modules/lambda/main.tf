@@ -65,11 +65,14 @@ resource "aws_lambda_function" "api" {
     security_group_ids = [var.lambda_sg_id]
   }
 
+  # MEDIA_CDN_DOMAIN: photo addresses the API returns are built from it
+  # (s3_service.resolve_media_url). Unset, they point at the private bucket (403).
   environment {
     variables = {
       ENVIRONMENT          = var.env
       DB_SECRET_NAME       = var.db_secret_name
       S3_MEDIA_BUCKET      = var.media_bucket_name
+      MEDIA_CDN_DOMAIN     = var.media_cdn_domain
       COGNITO_USER_POOL_ID = var.cognito_user_pool_id
     }
   }
