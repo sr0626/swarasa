@@ -1,4 +1,4 @@
-// "Why join Swarasa" — the permanent home of the sign-up benefits that the
+// "Sign up benefits" — the permanent home of the sign-up benefits that the
 // homepage popup shows once. Server-rendered (no "use client"), public and
 // indexable. The copy comes from lib/ui/signupBenefits.ts, the same module the
 // popup imports, so the two cannot drift apart.
@@ -45,7 +45,7 @@ export default async function BenefitsPage() {
 
       <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
         <h1 className="font-display text-3xl font-bold text-brand-ink sm:text-4xl">
-          Why join Swarasa
+          Sign up benefits
         </h1>
         <p className="mt-3 text-base leading-relaxed text-brand-ink-muted">
           Browsing is free for everyone. A free account adds a few things that make finding
