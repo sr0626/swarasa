@@ -48,6 +48,10 @@ module "s3" {
   project    = var.project
   phase      = var.phase
   aws_region = var.aws_region
+
+  # Same app origins the API uses; must include the Amplify URL in each env's
+  # tfvars (cannot be read from module.amplify here: it depends on this module).
+  cors_allowed_origins = var.allowed_origins
 }
 
 # -------------------------------------------------------------------
