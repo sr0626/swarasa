@@ -307,3 +307,7 @@ Closed location label and hidden-listing preview tab title,3.2 Owner / Location 
 """Keep me signed in"" ticked by default; ZIP/state mismatch refused before the address lookup","7. Non-Functional Requirements (security, abuse)",v3.9,1,Frontend,Done,#304,Ticked sessions have no idle sign-out.
 "Phone layout fixes; identity banner removed from the admin, owner and manager consoles","7. Non-Functional Requirements (UX, mobile-first)",v3.9,1,Frontend,Done,#305,Verified at phone width for admin and owner; manager screens not yet checked.
 Larger tap targets for the remaining small links on phones,"7. Non-Functional Requirements (UX, mobile-first)",v3.9,1,Frontend,Done,#306,Recheck on the live site pending.
+Compact header on the diner account page,3.1 User Types (Registered User),v3.9,1,Frontend,Done,#309,
+Photo uploads from the browser: media bucket upload rule (CORS),"5.3 Technical Architecture Decisions > S3 Image Upload Pipeline",v3.9,1,Infra,Done,#310,Found in the owner test run: every upload failed. Applied by the user 2026-12-05.
+API returns photo addresses on the CDN (MEDIA_CDN_DOMAIN set on the API Lambda),"5.3 Technical Architecture Decisions > S3 Image Upload Pipeline",v3.9,1,Infra,Done,#311,Photos loaded from the private bucket address (403) until this. Verified live: upload; set cover; remove cover; delete; images load. Free-tier limit not tried.
+Terraform plan files untracked and git-ignored,N/A -- infra/process (CI/CD),v3.9,1,Infra,Done,#312,
