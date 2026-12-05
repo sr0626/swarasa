@@ -3300,6 +3300,15 @@ first layer and does not replace the WAF CAPTCHA decision.
 *Rejected: enforcing from the first deploy (a mistake would block real
 submissions); Rejected: waiting for WAF (cost and infra work still open)*
 
+**Form guard enforcement is on in dev**
+2026-11-26 | The user turned `form_guard_enforced` on after checks against the live
+API (made-up, reused, too-fast and hidden-field submissions refused) and a real
+sign-in and "Report a problem" that went through. It stays on. Rate limits and
+the other protected forms were not tried live with it on. Rollback is the same
+`set_platform_flag` command with `"value": false`. It is a per-environment
+setting, so each new account starts with it off.
+*Rejected: leaving it log-only until WAF (the free layer is already validated)*
+
 **The consoles have no identity banner**
 2026-11-26 | User decision: the banner card at the top of the admin, owner and
 manager consoles took too much room on web and phone, so it is removed (PR #305).

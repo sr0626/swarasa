@@ -35,10 +35,13 @@ to revisit later, not a final sign-off.
 - Terraform applied by the human 2026-10-28: admin Cognito IAM statement
   (#249) and the post-confirmation Lambda update (#254).
 - Fonts are self-hosted (#290).
-- Form guard is deployed in **log-only** mode: `form_guard_enforced` is off
-  until the user validates the forms and flips it (`set_platform_flag`).
+- Form guard is **enforced** on dev (`form_guard_enforced` on since 2026-11-26,
+  set by the user). Checked live: bad, reused, too-fast and hidden-field
+  submissions are refused; sign-in and "Report a problem" work. Rate limits and
+  the other forms were not tried live with it on. Turn off with
+  `set_platform_flag` and `"value": false`.
 - UAT run 2026-11-20 to 11-26 (signed-out, admin, owner, diner, manager):
-  143 cases, 0 failing, 21 not run (including cases that need email codes, file
+  143 cases, 0 failing, 19 not run (including cases that need email codes, file
   upload or a further sign-in). Findings fixed in #297-#306, except the open
   items below and the benefits page heading ("Why join Swarasa" while its link
   says "Sign up benefits"). A few fixes are deployed but not yet seen on screen
@@ -72,7 +75,7 @@ to revisit later, not a final sign-off.
 ## Landed 2026-11-24 to 11-26, wave 21 (#295-#301)
 - **Validation checklist** (#295): `docs/VALIDATION_CHECKLIST.md`.
 - **Form guard** (#296, migration `0025_form_guard`): hidden trap field,
-  signed single-use form token and rate limits on public forms; log-only.
+  signed single-use form token and rate limits on public forms; enforced on dev since 2026-11-26.
 - **Deal times** (#297): saved and shown in the restaurant's local time.
 - **Hidden restaurants** (#298): a brand with no live location is no longer
   publicly readable; clearer no-match search message.

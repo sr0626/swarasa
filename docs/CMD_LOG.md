@@ -748,5 +748,13 @@ git push -u origin fix/mobile-ui   # claude
 git push origin fix/mobile-ui   # claude
 git push -u origin fix/mobile-tap-targets   # claude
 git push -u origin docs/wave-303-306   # claude
+aws lambda invoke --function-name swarasa-api-dev --cli-binary-format raw-in-base64-out --payload '{"_management_command":"set_platform_flag","key":"form_guard_enforced","value":true}' --profile swarasa-dev --region us-east-1 /dev/stdout   # user  (failed: SSO token expired)
+aws sso login --profile swarasa-dev   # user
+aws lambda invoke --function-name swarasa-api-dev --cli-binary-format raw-in-base64-out --payload '{"_management_command":"set_platform_flag","key":"form_guard_enforced","value":true}' --profile swarasa-dev --region us-east-1 /dev/stdout   # user
+aws lambda invoke --function-name swarasa-api-dev --cli-binary-format raw-in-base64-out --payload '{"_management_command":"set_platform_flag","key":"form_guard_enforced","value":false}' --profile swarasa-dev --region us-east-1 /dev/stdout   # user
+aws logs tail /aws/lambda/swarasa-api-dev --since 1h --filter-pattern '"form_guard"' --profile swarasa-dev --region us-east-1   # user
+aws lambda invoke --function-name swarasa-api-dev --cli-binary-format raw-in-base64-out --payload '{"_management_command":"set_platform_flag","key":"form_guard_enforced","value":true}' --profile swarasa-dev --region us-east-1 /dev/stdout   # user
+aws logs tail /aws/lambda/swarasa-api-dev --since 20m --filter-pattern '"form_guard"' --profile swarasa-dev --region us-east-1   # user
+git push -u origin docs/form-guard-enforced   # claude
 ```
 
