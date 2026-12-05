@@ -898,6 +898,26 @@ and the waiter then failed with `ScanNotFoundException`. The build now uses
 `paths` filter so a change to it redeploys.
 *Rejected: removing or softening the scan gate (defeats the standing "stop on critical findings" rule)*
 
+**Photos: browser upload rule on the media bucket, API gets the CDN domain**
+2026-12-05 | Found in the owner test run (PRs #310, #311, applied by the user).
+Photos are posted from the browser straight to the media bucket with a presigned
+POST, but the bucket had no CORS rule, so every upload failed. The bucket now
+allows POST only, from the app's origins (`var.allowed_origins`, which must hold
+the real Amplify address in each environment's tfvars). Separately, the API
+builds photo addresses from `MEDIA_CDN_DOMAIN`, which was never set, so addresses
+pointed at the private bucket (403); the CloudFront domain is now passed to the
+API Lambda from the s3 module. The bucket stays private and reads still go
+through CloudFront.
+*Rejected: allowing all origins (`*`) on the bucket (needless exposure); Rejected:
+reading the Amplify address from its module for the rule (the Amplify module
+depends on the s3 module, so it would be a dependency cycle)*
+
+**Terraform plan files are never committed**
+2026-12-05 | PR #312 untracks a saved plan file and git-ignores `*.tfplan`. Plan
+files carry variable values and state. Agents stage named files only; plans are
+written outside the repository or deleted after applying.
+*Rejected: relying on reviewers to notice (it was not noticed)*
+
 ---
 
 ## Database & Data Model

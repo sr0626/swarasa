@@ -758,3 +758,18 @@ aws logs tail /aws/lambda/swarasa-api-dev --since 20m --filter-pattern '"form_gu
 git push -u origin docs/form-guard-enforced   # claude
 ```
 
+## 2026-12-05
+```bash
+git push -u origin fix/diner-header-compact   # claude
+git push -u origin infra/media-bucket-cors   # claude
+aws sso login --profile swarasa-dev   # user  (x2)
+terraform -chdir=infra plan -var-file=envs/dev.tfvars -out=media-cors.tfplan   # user  (infra/; first tries failed: wrong account, then expired SSO token)
+terraform -chdir=infra apply media-cors.tfplan   # user  (infra/, swarasa-dev: 1 added, 1 changed; media bucket upload rule, API allowed addresses)
+git push -u origin infra/media-cdn-domain   # claude
+git push -u origin fix/remove-plan-file   # claude
+terraform -chdir=infra plan -var-file=envs/dev.tfvars -out=media-cdn.tfplan   # user  (infra/, swarasa-dev)
+terraform -chdir=infra apply media-cdn.tfplan   # user  (infra/, swarasa-dev: 1 changed; MEDIA_CDN_DOMAIN on the API Lambda)
+terraform -chdir=infra plan -var-file=envs/dev.tfvars -out=amplify-token.tfplan   # user  (infra/, swarasa-dev)
+terraform -chdir=infra apply amplify-token.tfplan   # user  (infra/, swarasa-dev: 1 changed; Amplify access token replaced)
+git push -u origin docs/wave-308-312   # claude
+```

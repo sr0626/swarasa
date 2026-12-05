@@ -28,7 +28,7 @@ fully satisfied and asked to stop iterating for now, with an explicit intent
 to revisit later, not a final sign-off.
 
 ## Open PRs
-- Only this docs batch (wave 22). No code PRs open (2026-11-26).
+- Only this docs batch (wave 23). No code PRs open (2026-12-05).
 
 ## Live state (2026-11)
 - Migrations on main through `0025_form_guard`, all applied to dev.
@@ -47,8 +47,13 @@ to revisit later, not a final sign-off.
   says "Sign up benefits"). A few fixes are deployed but not yet seen on screen
   (noted per item in the workbook).
 - Phone-width checks 2026-11-26: signed-out (iPhone and Android user agents),
-  admin, owner and diner screens pass. Manager screens not yet checked. The
-  small controls fixed in #306 still need a recheck on the live site.
+  admin, owner, diner and manager screens pass. The small controls fixed in
+  #306 were rechecked live for the Contact page and the diner links; the admin
+  and owner ones were not.
+- Photos (2026-12-05): uploading was broken in dev until #310 (browser upload
+  rule on the media bucket) and #311 (API gets the CDN domain). Verified live
+  as owner: upload, set cover, remove cover, delete, images served from the
+  CDN. The free-tier limit of 2 was not tried (the test location is subscribed).
 - Test data left in dev: Zz UAT Kitchen (location 100, subscribed until
   2026-12-31, test deals and menu items; manager2 removed), location 101
   closed (reopen request rejected), one open report, one cancelled catering
@@ -60,6 +65,16 @@ to revisit later, not a final sign-off.
   AWS WAF CAPTCHA (decided, not built), Amplify GitHub-app migration.
 - Deferred: admin MFA (lowest priority); payments (catering uses a manual
   paid flag in the meantime).
+
+## Landed 2026-11-26 to 12-05, wave 23 (#308-#312)
+- **Docs** (#308): form guard is enforced on dev.
+- **Diner account header** (#309): compact header card (small avatar, greeting,
+  follow count, Find restaurants button).
+- **Photo uploads** (#310, #311, infra, applied by the user): the media bucket
+  accepts browser uploads from the app's addresses; the API builds photo
+  addresses from the CDN domain.
+- **Plan files** (#312): Terraform plan files are no longer tracked and are
+  git-ignored.
 
 ## Landed 2026-11-26, wave 22 (#303-#306)
 - **Closed label** (#303): a closed location reads "Closed"; the owner preview
