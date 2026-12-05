@@ -1,5 +1,5 @@
 // /account for a registered_user (diner): friendly and discovery-oriented.
-// Warm hero header with a greeting and a "find restaurants" CTA; the main
+// Compact header with a greeting and a "find restaurants" CTA; the main
 // column is the visual grid of followed restaurants, the side column holds
 // the account details and security link. No business
 // terminology. Server Component (children handle their own interactivity).
@@ -37,16 +37,15 @@ export default function DinerAccountView({
         <LocationForm initialCity={me.city} initialPostalCode={me.postal_code} required />
       )}
 
-      <header className="overflow-hidden rounded-brand-card border border-brand-border bg-white shadow-brand-card">
-        <div aria-hidden="true" className="h-24 bg-brand-warm-gradient sm:h-28" />
-        <div className="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5">
-            <AccountAvatar me={me} className="-mt-10 sm:-mt-12" />
+      <header className="rounded-brand-card border border-brand-border bg-white p-4 shadow-brand-card sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <AccountAvatar me={me} size="sm" />
             <div className="min-w-0">
-              <h1 className="break-words font-display text-2xl font-bold text-brand-ink sm:text-3xl">
+              <h1 className="break-words font-display text-xl font-bold text-brand-ink sm:text-2xl">
                 {firstName ? `Hi, ${firstName}` : "Welcome back"}
               </h1>
-              <p className="mt-1 text-sm text-brand-ink-muted">
+              <p className="mt-0.5 text-sm text-brand-ink-muted">
                 {followsError
                   ? "Your favorite desi restaurants, all in one place."
                   : followCount === 0
