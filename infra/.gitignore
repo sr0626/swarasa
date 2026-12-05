@@ -24,3 +24,6 @@ envs/*.tfvars
 
 # OS
 .DS_Store
+
+# Saved plans can contain variable values and state; never commit them
+*.tfplan
